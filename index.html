@@ -7,13 +7,12 @@
 
   <!-- =====================================================================
        WHATSAPP & SOCIAL LINK PREVIEW (OPEN GRAPH) META TAGS
-       Swap og:image to https://arunsai7.github.io/family-wedding-2027/couple.jpg later.
        ===================================================================== -->
-  <meta property="og:url" content="https://arunsai7.github.io/family-wedding-2027/" />
+  <meta property="og:url" content="https://arunsai7.github.io/akhil-divya-wedding/" />
   <meta property="og:title" content="Akhil ♡ Divya . Wedding Invitation" />
   <meta property="og:description" content="Join us from 30th Dec 2026 to 3rd Jan 2027 to celebrate love, happiness, and new beginnings." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://arunsai7.github.io/family-wedding-2027/image_bf806c.jpg" />
+  <meta property="og:image" content="https://arunsai7.github.io/akhil-divya-wedding/image1.jpeg" />
 
   <!-- Editorial Serif, Telugu & Clean Sans Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -670,8 +669,26 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 0;
       color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .arch-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
     }
 
@@ -1086,14 +1103,14 @@
     .gallery-slot {
       aspect-ratio: 4 / 5;
       border-radius: 12px;
-      border: 1px dashed rgba(184, 151, 88, 0.55);
+      border: 1px solid rgba(184, 151, 88, 0.25);
       background: linear-gradient(180deg, #f3f5ee 0%, #eaefe3 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 14px;
+      padding: 0;
       color: var(--ink-soft);
       overflow: hidden;
     }
@@ -1161,7 +1178,7 @@
 <body class="mandala-bg">
 
   <!-- Background wedding music hosted on GitHub Pages (preload="none" prevents stalling WhatsApp's offline mobile viewer; falls back to built-in ambient melody) -->
-  <audio id="wedding-music" src="https://arunsai7.github.io/family-wedding-2027/music.mp3" loop preload="none" playsinline></audio>
+  <audio id="wedding-music" src="https://arunsai7.github.io/akhil-divya-wedding/music.mp3" loop preload="none" playsinline></audio>
 
   <!-- =====================================================================
        TOP STICKY HEADER BAR
@@ -1221,7 +1238,7 @@
       <div class="elephants-stage">
         <img
           id="elephants-img"
-          src="https://arunsai7.github.io/family-wedding-2027/image_bf7d8a.png"
+          src="https://arunsai7.github.io/akhil-divya-wedding/image_bf7d8a.png"
           alt="Ceremonial Wedding Elephants"
           class="elephants-img"
           onerror="showElephantFallback(this)"
@@ -1380,219 +1397,49 @@
 
       <div class="arch-frame-outer">
         <div class="arch-frame-inner">
-          <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/couple.jpg" alt="Couple"> later -->
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b89758" stroke-width="1.3">
-            <rect x="3" y="5" width="18" height="14" rx="3"/>
-            <circle cx="9" cy="10" r="1.6"/>
-            <path d="M21 16L16 11L7 19"/>
-          </svg>
-          <div class="placeholder-label" data-i18n="couplePhoto">Couple Portrait</div>
-          <div class="placeholder-sub" data-i18n="uploadLater">Upload Photo Later</div>
-        </div>
-      </div>
-
-      <h1 class="hero-couple-title">
-        <span data-i18n="groom">Akhil</span>
-        <span class="weds-word" data-i18n="weds">weds</span>
-        <span data-i18n="bride">Divya</span>
-      </h1>
-
-      <p class="hero-invite-text" data-i18n="introMessage">
-        With immense joy and happiness, we invite all our family members and loved ones to join us in celebrating these special moments. ❤️
-      </p>
-    </section>
-
-    <!-- ORNAMENTAL DIVIDER -->
-    <div class="divider-ornament reveal" aria-hidden="true">
-      <div class="divider-line"></div>
-      <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-        <path d="M12 14C12 9 7 4 2 3C4 9 7 12 12 14Z" fill="#6f8672" fill-opacity="0.35" stroke="#6f8672" stroke-width="0.9"/>
-        <path d="M12 14C12 9 17 4 22 3C20 9 17 12 12 14Z" fill="#6f8672" fill-opacity="0.35" stroke="#6f8672" stroke-width="0.9"/>
-        <circle cx="12" cy="5" r="1.8" fill="#b89758"/>
-      </svg>
-      <div class="divider-line"></div>
-    </div>
-
-    <!-- LIVE COUNTDOWN TO 1ST JAN 2027, 9:00 AM IST -->
-    <section class="countdown-wrap reveal">
-      <div class="section-kicker" data-i18n="countdownTitle">Counting Down to the Wedding Muhurtham</div>
-      <div class="countdown-box">
-        <div class="cd-cell">
-          <span class="cd-val" id="cd-days">00</span>
-          <span class="cd-lbl" data-i18n="days">Days</span>
-        </div>
-        <div class="cd-cell">
-          <span class="cd-val" id="cd-hours">00</span>
-          <span class="cd-lbl" data-i18n="hours">Hours</span>
-        </div>
-        <div class="cd-cell">
-          <span class="cd-val" id="cd-mins">00</span>
-          <span class="cd-lbl" data-i18n="mins">Mins</span>
-        </div>
-        <div class="cd-cell">
-          <span class="cd-val" id="cd-secs">00</span>
-          <span class="cd-lbl" data-i18n="secs">Secs</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE 5-DAY CELEBRATION SCHEDULE -->
-    <section class="schedule-wrap reveal">
-      <h2 class="section-heading" data-i18n="scheduleHeading">Wedding Celebrations</h2>
-      <p class="section-sub" data-i18n="scheduleSub">30th December 2026 – 3rd January 2027</p>
-
-      <!-- Day Filter Pills -->
-      <div class="filter-pills" role="tablist" aria-label="Filter celebrations by date">
-        <button type="button" class="pill-btn active" onclick="filterDay('all', this)" data-i18n="allDays">All Days</button>
-        <button type="button" class="pill-btn" onclick="filterDay('dec30', this)" data-i18n="tabDec30">30 Dec</button>
-        <button type="button" class="pill-btn" onclick="filterDay('dec31', this)" data-i18n="tabDec31">31 Dec</button>
-        <button type="button" class="pill-btn" onclick="filterDay('jan1', this)" data-i18n="tabJan1">1 Jan</button>
-        <button type="button" class="pill-btn" onclick="filterDay('jan2', this)" data-i18n="tabJan2">2 Jan</button>
-        <button type="button" class="pill-btn" onclick="filterDay('jan3', this)" data-i18n="tabJan3">3 Jan</button>
-      </div>
-
-      <!-- DAY 1: 30th December 2026 -->
-      <article class="day-card" data-day="dec30">
-        <div class="date-badge" data-i18n="dateDec30">🌼 30th December 2026 (Wednesday)</div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="morning">Morning</div>
-          <h3 class="event-name" data-i18n="nalugu">Nalugu Function</h3>
-        </div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="evening">Evening</div>
-          <h3 class="event-name" data-i18n="haldi">Haldi Ceremony</h3>
-          <div class="event-meta">⏰ <span data-i18n="haldiTime">Time: 5:30 PM</span></div>
-          <div class="event-meta">📍 <span data-i18n="haldiVenue">Venue: Akshaya Farms</span></div>
-          <div class="map-actions">
-            <a class="map-link" href="https://maps.app.goo.gl/54n55b55tKm6fd7e9?g_st=ic" target="_blank" rel="noopener noreferrer">
-              📌 <span data-i18n="openMap">Google Maps Location</span>
-            </a>
-            <button type="button" class="copy-map-btn" onclick="copyMapUrl('https://maps.app.goo.gl/54n55b55tKm6fd7e9?g_st=ic')">
-              📋 <span data-i18n="copyLink">Copy Link</span>
-            </button>
+          <img
+            src="https://arunsai7.github.io/akhil-divya-wedding/image1.jpeg"
+            alt="Akhil and Divya"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="photo-fallback">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b89758" stroke-width="1.3">
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <circle cx="9" cy="10" r="1.6"/>
+              <path d="M21 16L16 11L7 19"/>
+            </svg>
+            <div class="placeholder-label" data-i18n="couplePhoto">Couple Portrait</div>
+            <div class="placeholder-sub" data-i18n="uploadLater">Upload Photo Later</div>
           </div>
         </div>
-      </article>
-
-      <!-- DAY 2: 31st December 2026 -->
-      <article class="day-card" data-day="dec31">
-        <div class="date-badge" data-i18n="dateDec31">🌸 31st December 2026 (Thursday)</div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="morning">Morning</div>
-          <h3 class="event-name" data-i18n="mehendi">Mehendi Ceremony</h3>
-          <div class="event-meta">🏠 <span data-i18n="atHome">At Home</span></div>
-        </div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="evening">Evening</div>
-          <h3 class="event-name" data-i18n="pellikoduku">Pellikoduku Function</h3>
-          <div class="event-meta">🏠 <span data-i18n="atHome">At Home</span></div>
-        </div>
-      </article>
-
-      <!-- DAY 3: 1st January 2027 (WEDDING) -->
-      <article class="day-card highlight-wedding" data-day="jan1">
-        <div class="wedding-inner">
-          <div class="date-badge" data-i18n="dateJan1">💍 1st January 2027 (Friday)</div>
-
-          <div class="event-item">
-            <div class="event-slot" data-i18n="muhurtham">Subha Muhurtham</div>
-            <h3 class="event-name" data-i18n="pelli">Wedding Ceremony – Pelli</h3>
-            <div class="event-meta">⏰ <span data-i18n="pelliTime">Time: 9:00 AM</span></div>
-            <div class="event-meta">📍 <span data-i18n="pelliVenue">Function Hall: Sampradaya Gardens</span></div>
-            <div class="map-actions">
-              <a class="map-link" href="https://maps.app.goo.gl/1sJHi4ZBks4aKPKe7?g_st=ic" target="_blank" rel="noopener noreferrer">
-                📌 <span data-i18n="openMap">Google Maps Location</span>
-              </a>
-              <button type="button" class="copy-map-btn" onclick="copyMapUrl('https://maps.app.goo.gl/1sJHi4ZBks4aKPKe7?g_st=ic')">
-                📋 <span data-i18n="copyLink">Copy Link</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- DAY 4: 2nd January 2027 -->
-      <article class="day-card" data-day="jan2">
-        <div class="date-badge" data-i18n="dateJan2">🙏 2nd January 2027 (Saturday)</div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="sacredPooja">Sacred Pooja</div>
-          <h3 class="event-name" data-i18n="pooja">Satyanarayana Swamy Pooja</h3>
-          <div class="event-meta">🏠 <span data-i18n="atHome">At Home</span></div>
-        </div>
-      </article>
-
-      <!-- DAY 5: 3rd January 2027 -->
-      <article class="day-card" data-day="jan3">
-        <div class="date-badge" data-i18n="dateJan3">✨ 3rd January 2027 (Sunday)</div>
-
-        <div class="event-item">
-          <div class="event-slot" data-i18n="night">Night</div>
-          <h3 class="event-name" data-i18n="reception">Grand Reception</h3>
-          <div class="event-meta">⏰ <span data-i18n="receptionTime">Time: 7:00 PM</span></div>
-          <div class="event-meta">📍 <span data-i18n="receptionVenue">Venue: Farm Miraa</span></div>
-          <div class="map-actions">
-            <a class="map-link" href="https://maps.app.goo.gl/8FpvSMPcFdee1Brb8?g_st=ic" target="_blank" rel="noopener noreferrer">
-              📌 <span data-i18n="openMap">Google Maps Location</span>
-            </a>
-            <button type="button" class="copy-map-btn" onclick="copyMapUrl('https://maps.app.goo.gl/8FpvSMPcFdee1Brb8?g_st=ic')">
-              📋 <span data-i18n="copyLink">Copy Link</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ORNAMENTAL DIVIDER -->
-    <div class="divider-ornament reveal" aria-hidden="true">
-      <div class="divider-line"></div>
-      <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-        <path d="M12 14C12 9 7 4 2 3C4 9 7 12 12 14Z" fill="#6f8672" fill-opacity="0.35" stroke="#6f8672" stroke-width="0.9"/>
-        <path d="M12 14C12 9 17 4 22 3C20 9 17 12 12 14Z" fill="#6f8672" fill-opacity="0.35" stroke="#6f8672" stroke-width="0.9"/>
-        <circle cx="12" cy="5" r="1.8" fill="#b89758"/>
-      </svg>
-      <div class="divider-line"></div>
-    </div>
-
-    <!-- CAPTURED MOMENTS GALLERY PLACEHOLDERS -->
-    <section class="gallery-wrap reveal">
-      <h2 class="section-heading" data-i18n="galleryHeading">Captured Moments</h2>
-      <p class="section-sub" data-i18n="gallerySub">Our cherished memories together</p>
-
+      </div>
       <div class="gallery-grid">
         <div class="gallery-frame">
           <div class="gallery-slot">
-            <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/photo1.jpg" alt="Couple Moment 1"> -->
-            <div class="placeholder-label" data-i18n="photo1">Photo 1</div>
-            <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
+            <img
+              src="https://arunsai7.github.io/akhil-divya-wedding/image2.jpeg"
+              alt="Akhil and Divya Moment 1"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback">
+              <div class="placeholder-label" data-i18n="photo1">Photo 1</div>
+              <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
+            </div>
           </div>
         </div>
         <div class="gallery-frame">
           <div class="gallery-slot">
-            <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/photo2.jpg" alt="Couple Moment 2"> -->
-            <div class="placeholder-label" data-i18n="photo2">Photo 2</div>
-            <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
+            <img
+              src="https://arunsai7.github.io/akhil-divya-wedding/image3.jpeg"
+              alt="Akhil and Divya Moment 2"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-fallback">
+              <div class="placeholder-label" data-i18n="photo2">Photo 2</div>
+              <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CLOSING & FOOTER -->
-    <footer class="footer-section reveal">
-      <p class="footer-blessing" data-i18n="footerMsg1">
-        ❤️ Your presence, love and blessings will make our celebrations even more memorable.
-      </p>
-      <p class="footer-sub" data-i18n="footerMsg2">
-        Let’s come together and celebrate love, happiness and new beginnings! 💐
-      </p>
-
-      <div class="family-sign">
-        <div class="sign-love" data-i18n="withLove">With love,</div>
-        <div class="sign-name" data-i18n="family">Akhil &amp; Family ❤️</div>
       </div>
     </footer>
 
@@ -1625,7 +1472,7 @@
       const fallbackImg = document.getElementById('ganesha-fallback');
       if (!canvas || !fallbackImg) return;
 
-      const ganeshaUrl = 'https://arunsai7.github.io/family-wedding-2027/image_bf806c.jpg';
+      const ganeshaUrl = 'https://arunsai7.github.io/akhil-divya-wedding/image_bf806c.jpg';
       let settled = false;
 
       // Safety timeout: if WhatsApp's offline viewer stalls external requests, show SVG immediately
