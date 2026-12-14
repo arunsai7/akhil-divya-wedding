@@ -7,12 +7,13 @@
 
   <!-- =====================================================================
        WHATSAPP & SOCIAL LINK PREVIEW (OPEN GRAPH) META TAGS
-       Replace og:image with your hosted couple photo URL (1200x630px) later.
+       Swap og:image to https://arunsai7.github.io/family-wedding-2027/couple.jpg later.
        ===================================================================== -->
-  <meta property="og:title" content="Wedding Celebrations 2027 | You Are Invited" />
+  <meta property="og:url" content="https://arunsai7.github.io/family-wedding-2027/" />
+  <meta property="og:title" content="Wedding Celebrations 2027 | You're Invited" />
   <meta property="og:description" content="Join us from 30th Dec 2026 to 3rd Jan 2027 to celebrate love, happiness, and new beginnings." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://placehold.co/1200x630/eef1e8/24422c?text=Wedding+Celebrations+2027" />
+  <meta property="og:image" content="https://arunsai7.github.io/family-wedding-2027/image_bf806c.jpg" />
 
   <!-- Editorial Serif, Telugu & Clean Sans Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1078,8 +1079,8 @@
 </head>
 <body class="mandala-bg">
 
-  <!-- Optional custom MP3 URL can be pasted into src="" later; otherwise Web Audio API soothing melody plays -->
-  <audio id="custom-audio" loop preload="none" src="music.mp3"></audio>
+  <!-- Background wedding music hosted on GitHub Pages (falls back to built-in ambient melody if music.mp3 isn't uploaded yet) -->
+  <audio id="wedding-music" src="https://arunsai7.github.io/family-wedding-2027/music.mp3" loop preload="auto"></audio>
 
   <!-- =====================================================================
        TOP STICKY NAVIGATION BAR
@@ -1137,10 +1138,10 @@
         <span aria-hidden="true">→</span>
       </button>
 
-      <!-- Uploaded Ceremonial Elephants Image -->
+      <!-- Uploaded Ceremonial Elephants Image (Absolute GitHub Pages URL) -->
       <div class="elephants-stage">
         <img
-          src="image_bf7d8a.png"
+          src="https://arunsai7.github.io/family-wedding-2027/image_bf7d8a.png"
           alt="Ceremonial Wedding Elephants"
           class="elephants-img"
           onerror="this.style.opacity='0.3'"
@@ -1202,7 +1203,7 @@
           <img
             id="ganesha-fallback"
             class="ganesha-fallback-img"
-            src="image_bf806c.jpg"
+            src="https://arunsai7.github.io/family-wedding-2027/image_bf806c.jpg"
             alt="Lord Ganesha"
           />
         </div>
@@ -1235,7 +1236,7 @@
 
       <div class="arch-frame-outer">
         <div class="arch-frame-inner">
-          <!-- Replace with <img src="YOUR_COUPLE_PHOTO_URL" alt="Couple Portrait" /> later -->
+          <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/couple.jpg" alt="Couple"> later -->
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b89758" stroke-width="1.3">
             <rect x="3" y="5" width="18" height="14" rx="3"/>
             <circle cx="9" cy="10" r="1.6"/>
@@ -1406,14 +1407,14 @@
       <div class="gallery-grid">
         <div class="gallery-frame">
           <div class="gallery-slot">
-            <!-- Replace with <img src="YOUR_PHOTO_1_URL" alt="Couple Moment 1" /> -->
+            <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/photo1.jpg" alt="Couple Moment 1"> -->
             <div class="placeholder-label" data-i18n="photo1">Photo 1</div>
             <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
           </div>
         </div>
         <div class="gallery-frame">
           <div class="gallery-slot">
-            <!-- Replace with <img src="YOUR_PHOTO_2_URL" alt="Couple Moment 2" /> -->
+            <!-- Replace with <img src="https://arunsai7.github.io/family-wedding-2027/photo2.jpg" alt="Couple Moment 2"> -->
             <div class="placeholder-label" data-i18n="photo2">Photo 2</div>
             <div class="placeholder-sub" data-i18n="uploadLater">Upload Later</div>
           </div>
@@ -1554,7 +1555,7 @@
         fallbackImg.style.display = 'block';
       };
 
-      img.src = 'image_bf806c.jpg';
+      img.src = 'https://arunsai7.github.io/family-wedding-2027/image_bf806c.jpg';
     }
 
     /* =====================================================================
@@ -1714,29 +1715,34 @@
     }
 
     /* =====================================================================
-       3. SPLIT-DOOR REVEAL & FLOATING ROSE PETALS
+       3. SPLIT-DOOR REVEAL & FLOATING ROSE PETALS EFFECTS
        ===================================================================== */
     function openDoors() {
       const overlay = document.getElementById('door-overlay');
-      overlay.classList.add('doors-open');
+      if (overlay) {
+        overlay.classList.add('doors-open');
+      }
       startMusic();
       spawnPetals();
     }
 
     function spawnPetals() {
-      const layer = document.getElementById('petals-layer');
-      if (layer.children.length > 0) return;
+      const container = document.getElementById('petals-layer');
+      if (!container || container.children.length > 0) return;
 
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement('div');
-        p.className = i % 2 === 0 ? 'rose-petal' : 'rose-petal soft';
-        const w = 9 + Math.random() * 8;
-        p.style.width = w + 'px';
-        p.style.height = (w * 0.72) + 'px';
-        p.style.left = Math.random() * 100 + 'vw';
-        p.style.animationDuration = (9 + Math.random() * 9) + 's';
-        p.style.animationDelay = (Math.random() * 7) + 's';
-        layer.appendChild(p);
+      const petalCount = 20;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = i % 2 === 0 ? 'rose-petal' : 'rose-petal soft';
+
+        const size = 9 + Math.random() * 8;
+        petal.style.width = size + 'px';
+        petal.style.height = (size * 1.25) + 'px';
+        petal.style.left = (Math.random() * 100) + 'vw';
+        petal.style.animationDuration = (7 + Math.random() * 7) + 's';
+        petal.style.animationDelay = (Math.random() * 6) + 's';
+
+        container.appendChild(petal);
       }
     }
 
@@ -1744,20 +1750,25 @@
       effectsPaused = !effectsPaused;
       const layer = document.getElementById('petals-layer');
       const btn = document.getElementById('effects-btn');
-      layer.classList.toggle('paused', effectsPaused);
-      btn.classList.toggle('is-active', effectsPaused);
-      document.getElementById('effects-btn-label').textContent = effectsPaused
-        ? translations[currentLang].resumeEffects
-        : translations[currentLang].pauseEffects;
+      const label = document.getElementById('effects-btn-label');
+
+      if (layer) layer.classList.toggle('paused', effectsPaused);
+      if (btn) btn.classList.toggle('is-active', effectsPaused);
+      if (label) {
+        label.textContent = effectsPaused
+          ? translations[currentLang].resumeEffects
+          : translations[currentLang].pauseEffects;
+      }
     }
 
     /* =====================================================================
-       4. GENTLE SOOTHING AMBIENT MUSIC (WEB AUDIO API + OPTIONAL MP3)
+       4. GENTLE SOOTHING AMBIENT MUSIC (HOSTED MP3 + WEB AUDIO API FALLBACK)
        ===================================================================== */
     let isPlaying = false;
     let audioCtx = null;
     let melodyTimer = null;
-    const customAudio = document.getElementById('custom-audio');
+    let usingSynthFallback = false;
+    const weddingMusic = document.getElementById('wedding-music');
     const musicBtn = document.getElementById('music-btn');
 
     // Serene Indian-inspired pentatonic harp/flute notes (Hz)
@@ -1802,6 +1813,7 @@
     }
 
     function startSynth() {
+      usingSynthFallback = true;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
@@ -1829,9 +1841,14 @@
       musicBtn.classList.add('playing', 'is-active');
       document.getElementById('music-btn-label').textContent = translations[currentLang].playing;
 
-      const src = customAudio.getAttribute('src');
-      if (src && src.trim() !== '') {
-        customAudio.play().catch(() => startSynth());
+      if (weddingMusic && !usingSynthFallback) {
+        weddingMusic.volume = 0.5;
+        const playPromise = weddingMusic.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            if (isPlaying) startSynth();
+          });
+        }
       } else {
         startSynth();
       }
@@ -1841,7 +1858,7 @@
       isPlaying = false;
       musicBtn.classList.remove('playing', 'is-active');
       document.getElementById('music-btn-label').textContent = translations[currentLang].music;
-      customAudio.pause();
+      if (weddingMusic) weddingMusic.pause();
       stopSynth();
     }
 
