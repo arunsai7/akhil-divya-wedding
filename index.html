@@ -1984,6 +1984,7 @@
     let isMusicPlaying = false;
     let userMutedMusic = false;
     let pendingAutoMusic = false;
+    let audioUnlocked = false;
     let isEffectsPaused = false;
     let toastTimer = null;
     let doorsOpened = false;
@@ -2094,6 +2095,26 @@
     /* =====================================================================
        4. SPLIT-DOOR COVER & MUSIC CONTROLS
        ===================================================================== */
+    function unlockAudioSilently() {
+      if (audioUnlocked || isMusicPlaying) return;
+      const audio = document.getElementById('wedding-music');
+      if (!audio) return;
+      try {
+        audio.muted = true;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+            audioUnlocked = true;
+          }).catch(() => {
+            audio.muted = false;
+          });
+        }
+      } catch (e) {}
+    }
+
     function startMusic(fromAutoOpen = false) {
       const audio = document.getElementById('wedding-music');
       const musicBtn = document.getElementById('music-btn');
@@ -2107,22 +2128,21 @@
         try {
           audio.muted = false;
           audio.volume = 0.65;
-          // If the audio element previously errored or has no source loaded yet, re-trigger load synchronously inside the click gesture
+          // If the audio element previously errored, re-trigger load synchronously inside the click gesture
           if (audio.error) {
             audio.load();
           }
           const playPromise = audio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch((err) => {
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              audioUnlocked = true;
+            }).catch((err) => {
               if (!isMusicPlaying) return;
-              // If browser blocks autoplay without a tap, arm first-tap unlock and notify the guest
+              // If mobile browser blocks unmuted autoplay before any tap, silently arm instant start on first touch (no popup)
               if (err && err.name === 'NotAllowedError') {
                 stopMusic(false);
                 if (!userMutedMusic) {
                   pendingAutoMusic = true;
-                  if (fromAutoOpen) {
-                    showToast((translations[currentLang] || translations.en).tapForMusic);
-                  }
                 }
                 return;
               }
@@ -2431,24 +2451,24 @@
         if (e.target && e.target.closest && e.target.closest('#autoscroll-btn')) return;
         stopAutoScroll();
       };
-
-      window.addEventListener('touchstart', stopOnUserInteraction, { passive: true });
-      window.addEventListener('wheel', stopOnUserInteraction, { passive: true });
-      window.addEventListener('mousedown', stopOnUserInteraction, { passive: true });
-      window.addEventListener('keydown', (e) => {
-        if (isAutoScrolling && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].includes(e.key)) {
-          stopAutoScroll();
+      // Silently pre-unlock audio on any early touch on the cover (e.g., switching language) so 10s auto-open plays immediately
+      const handleEarlyTouch = () => {
+        if (!doorsOpened) {
+          unlockAudioSilently();
         }
-      });
+      };
+      document.addEventListener('touchstart', handleEarlyTouch, { passive: true, capture: true });
+      document.addEventListener('pointerdown', handleEarlyTouch, { passive: true, capture: true });
 
-      // If browser autoplay policy blocked music during auto-open, start it on the guest's first tap
+      // If mobile browser autoplay policy blocked music during auto-open, start it seamlessly on the guest's first touch
       const unlockMusicOnFirstTap = (e) => {
         if (!pendingAutoMusic || isMusicPlaying || userMutedMusic) return;
         if (e.target && e.target.closest && e.target.closest('#music-btn')) return;
         startMusic(false);
       };
+      document.addEventListener('touchstart', unlockMusicOnFirstTap, true);
+      document.addEventListener('pointerdown', unlockMusicOnFirstTap, true);
       document.addEventListener('click', unlockMusicOnFirstTap, true);
-      document.addEventListener('touchend', unlockMusicOnFirstTap, true);
 
       // If audio element fires an error while playing, switch smoothly to built-in melody
       const audio = document.getElementById('wedding-music');
