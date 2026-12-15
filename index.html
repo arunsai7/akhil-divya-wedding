@@ -12,12 +12,23 @@
   <meta property="og:title" content="Akhil ♡ Divya . Wedding Invitation" />
   <meta property="og:description" content="Join us from 30th Dec 2026 to 3rd Jan 2027 to celebrate love, happiness, and new beginnings." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://arunsai7.github.io/akhil-divya-wedding/image1.png" />
+  <meta property="og:image" content="https://arunsai7.github.io/akhil-divya-wedding/image2.png" />
 
-  <!-- Editorial Serif, Telugu & Clean Sans Fonts -->
+  <!-- Preload cover illustration so the opening screen appears immediately -->
+  <link rel="preload" as="image" href="https://arunsai7.github.io/akhil-divya-wedding/image_bf7d8a.png" fetchpriority="high" />
+
+  <!-- Non-blocking Editorial Serif, Telugu & Clean Sans Fonts (trimmed weights for faster mobile load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;600&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet" />
+  </noscript>
 
   <style>
     /* =====================================================================
@@ -1047,7 +1058,7 @@
 
     .copy-toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--forest);
@@ -1070,6 +1081,51 @@
     .copy-toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Auto-Scroll / Manual Scroll Toggle Button */
+    .autoscroll-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 8000;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(36, 66, 44, 0.94);
+      color: #fdfcf8;
+      border: 1px solid var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 24px rgba(36, 66, 44, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.2s ease;
+    }
+
+    .autoscroll-fab.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .autoscroll-fab.is-manual {
+      background: rgba(253, 252, 248, 0.95);
+      color: var(--forest);
+      border-color: var(--gold);
+    }
+
+    body.lang-te .autoscroll-fab {
+      font-family: var(--font-telugu);
+      font-size: 0.76rem;
     }
 
     /* =====================================================================
@@ -1170,8 +1226,8 @@
 </head>
 <body class="mandala-bg">
 
-  <!-- Background wedding music hosted on GitHub Pages (preload="none" prevents stalling WhatsApp's offline mobile viewer; falls back to built-in ambient melody) -->
-  <audio id="wedding-music" src="https://arunsai7.github.io/akhil-divya-wedding/music.mp3" loop preload="none" playsinline></audio>
+  <!-- Background wedding music hosted on GitHub Pages -->
+  <audio id="wedding-music" src="https://arunsai7.github.io/akhil-divya-wedding/music.mp3" loop preload="auto" playsinline></audio>
 
   <!-- =====================================================================
        TOP STICKY HEADER BAR
@@ -1234,6 +1290,8 @@
           src="https://arunsai7.github.io/akhil-divya-wedding/image_bf7d8a.png"
           alt="Ceremonial Wedding Elephants"
           class="elephants-img"
+          fetchpriority="high"
+          decoding="async"
           onerror="showElephantFallback(this)"
         />
         <!-- Matching Inline SVG Fallback (Auto-shown only when offline / blocked in WhatsApp HTML viewer) -->
@@ -1391,8 +1449,10 @@
       <div class="arch-frame-outer">
         <div class="arch-frame-inner">
           <img
-            src="https://arunsai7.github.io/akhil-divya-wedding/image1.png"
+            src="https://arunsai7.github.io/akhil-divya-wedding/image2.png"
             alt="Akhil and Divya"
+            loading="lazy"
+            decoding="async"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div class="photo-fallback">
@@ -1573,8 +1633,10 @@
         <div class="gallery-frame">
           <div class="gallery-slot">
             <img
-              src="https://arunsai7.github.io/akhil-divya-wedding/image2.png"
+              src="https://arunsai7.github.io/akhil-divya-wedding/image1.png"
               alt="Akhil and Divya Moment 1"
+              loading="lazy"
+              decoding="async"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
             <div class="photo-fallback">
@@ -1588,6 +1650,8 @@
             <img
               src="https://arunsai7.github.io/akhil-divya-wedding/image3.png"
               alt="Akhil and Divya Moment 2"
+              loading="lazy"
+              decoding="async"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
             <div class="photo-fallback">
@@ -1612,8 +1676,13 @@
         <div class="sign-name" data-i18n="family">Akhil &amp; Family ❤️</div>
       </div>
     </footer>
-
   </main>
+
+  <!-- Floating Auto-Scroll / Manual Scroll Toggle Button -->
+  <button type="button" id="autoscroll-btn" class="autoscroll-fab" onclick="toggleAutoScroll()" aria-label="Toggle auto scroll">
+    <span id="autoscroll-btn-icon" aria-hidden="true">⏸</span>
+    <span id="autoscroll-btn-label" data-i18n="manualScroll">Manual Scroll</span>
+  </button>
 
   <!-- Toast notification for Copy Map Link feedback -->
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
@@ -1661,12 +1730,15 @@
         settled = true;
         clearTimeout(offlineGuard);
         try {
-          const w = img.naturalWidth;
-          const h = img.naturalHeight;
+          // Downscale to max 360px before pixel-processing (Retina-sharp at 152px display size, ~40x faster on mobile)
+          const maxDim = 360;
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          ctx.drawImage(img, 0, 0);
+          ctx.drawImage(img, 0, 0, w, h);
 
           const imgData = ctx.getImageData(0, 0, w, h);
           const data = imgData.data;
@@ -1834,7 +1906,10 @@
         footerMsg1: '❤️ Your presence, love and blessings will make our celebrations even more memorable.',
         footerMsg2: 'Let’s come together and celebrate love, happiness and new beginnings! 💐',
         withLove: 'With love,',
-        family: 'Akhil & Family ❤️'
+        family: 'Akhil & Family ❤️',
+        autoScroll: 'Auto Scroll',
+        manualScroll: 'Manual Scroll',
+        tapForMusic: 'Tap anywhere to enable wedding music 🎵'
       },
       te: {
         groom: 'అఖిల్',
@@ -1898,14 +1973,69 @@
         footerMsg1: '❤️ మీ రాక, ప్రేమ మరియు ఆశీర్వాదాలు మా వేడుకలను మరింత మధురంగా మారుస్తాయి.',
         footerMsg2: 'రండి, ప్రేమ, ఆనందం మరియు కొత్త ఆరంభాలను కలిసి జరుపుకుందాం! 💐',
         withLove: 'ప్రేమతో,',
-        family: 'అఖిల్ & కుటుంబ సభ్యులు ❤️'
+        family: 'అఖిల్ & కుటుంబ సభ్యులు ❤️',
+        autoScroll: 'ఆటో స్క్రోల్',
+        manualScroll: 'మాన్యువల్ స్క్రోల్',
+        tapForMusic: 'సంగీతం కోసం స్క్రీన్‌పై ట్యాప్ చేయండి 🎵'
       }
     };
 
     let currentLang = 'en';
     let isMusicPlaying = false;
+    let userMutedMusic = false;
+    let pendingAutoMusic = false;
     let isEffectsPaused = false;
     let toastTimer = null;
+    let doorsOpened = false;
+    let autoOpenTimer = null;
+    let isAutoScrolling = false;
+    let autoScrollRafId = null;
+    let autoScrollStartTimer = null;
+    let lastScrollFrameTime = 0;
+    let autoScrollAccumulator = 0;
+
+    /* =====================================================================
+       3. LANGUAGE SWITCHING & CONTROL LABEL UPDATES
+       ===================================================================== */
+    function updateControlLabels() {
+      const dict = translations[currentLang] || translations.en;
+      const musicLabel = document.getElementById('music-btn-label');
+      const effectsLabel = document.getElementById('effects-btn-label');
+      const scrollBtn = document.getElementById('autoscroll-btn');
+      const scrollLabel = document.getElementById('autoscroll-btn-label');
+      const scrollIcon = document.getElementById('autoscroll-btn-icon');
+      if (musicLabel) {
+        musicLabel.textContent = isMusicPlaying ? dict.playing : dict.music;
+      }
+      if (effectsLabel) {
+        effectsLabel.textContent = isEffectsPaused ? dict.resumeEffects : dict.pauseEffects;
+      }
+      if (scrollBtn && scrollLabel && scrollIcon) {
+        scrollBtn.classList.toggle('is-manual', !isAutoScrolling);
+        scrollIcon.textContent = isAutoScrolling ? '⏸' : '▶';
+        scrollLabel.textContent = isAutoScrolling ? dict.manualScroll : dict.autoScroll;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'te' ? 'te' : 'en';
+      const dict = translations[currentLang] || translations.en;
+
+      document.body.classList.toggle('lang-te', currentLang === 'te');
+      const btnEn = document.getElementById('lang-en');
+      const btnTe = document.getElementById('lang-te');
+      if (btnEn) btnEn.classList.toggle('active', currentLang === 'en');
+      if (btnTe) btnTe.classList.toggle('active', currentLang === 'te');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      updateControlLabels();
+    }
 
     // Web Audio API gentle ambient wedding melody fallback (if external MP3 is blocked/offline)
     let fallbackAudioCtx = null;
@@ -1956,72 +2086,65 @@
         clearInterval(fallbackTimer);
         fallbackTimer = null;
       }
-    }
-
-    /* =====================================================================
-       3. LANGUAGE SWITCHER
-       ===================================================================== */
-    function setLanguage(lang) {
-      if (!translations[lang]) return;
-      currentLang = lang;
-      document.body.classList.toggle('lang-te', lang === 'te');
-
-      const btnEn = document.getElementById('lang-en');
-      const btnTe = document.getElementById('lang-te');
-      if (btnEn) btnEn.classList.toggle('active', lang === 'en');
-      if (btnTe) btnTe.classList.toggle('active', lang === 'te');
-
-      const dict = translations[lang];
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      updateControlLabels();
-    }
-
-    function updateControlLabels() {
-      const dict = translations[currentLang] || translations.en;
-      const musicLabel = document.getElementById('music-btn-label');
-      const effectsLabel = document.getElementById('effects-btn-label');
-
-      if (musicLabel) {
-        musicLabel.textContent = isMusicPlaying ? dict.playing : dict.music;
-      }
-      if (effectsLabel) {
-        effectsLabel.textContent = isEffectsPaused ? dict.resumeEffects : dict.pauseEffects;
+      if (fallbackAudioCtx && fallbackAudioCtx.state === 'running') {
+        try { fallbackAudioCtx.suspend(); } catch (e) {}
       }
     }
 
     /* =====================================================================
        4. SPLIT-DOOR COVER & MUSIC CONTROLS
        ===================================================================== */
-    function startMusic() {
+    function startMusic(fromAutoOpen = false) {
       const audio = document.getElementById('wedding-music');
       const musicBtn = document.getElementById('music-btn');
+      userMutedMusic = false;
+      pendingAutoMusic = false;
       isMusicPlaying = true;
       if (musicBtn) musicBtn.classList.add('playing', 'is-active');
       updateControlLabels();
 
       if (audio) {
-        audio.volume = 0.55;
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            // If external MP3 fails (e.g., offline viewer), play gentle built-in ambient melody
-            if (isMusicPlaying) startFallbackMelody();
-          });
+        try {
+          audio.muted = false;
+          audio.volume = 0.65;
+          // If the audio element previously errored or has no source loaded yet, re-trigger load synchronously inside the click gesture
+          if (audio.error) {
+            audio.load();
+          }
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => {
+              if (!isMusicPlaying) return;
+              // If browser blocks autoplay without a tap, arm first-tap unlock and notify the guest
+              if (err && err.name === 'NotAllowedError') {
+                stopMusic(false);
+                if (!userMutedMusic) {
+                  pendingAutoMusic = true;
+                  if (fromAutoOpen) {
+                    showToast((translations[currentLang] || translations.en).tapForMusic);
+                  }
+                }
+                return;
+              }
+              // If external MP3 fails (e.g., offline viewer), play gentle built-in ambient melody
+              startFallbackMelody();
+            });
+          }
+        } catch (e) {
+          if (isMusicPlaying) startFallbackMelody();
         }
       } else {
         startFallbackMelody();
       }
     }
 
-    function stopMusic() {
+    function stopMusic(byUser = false) {
       const audio = document.getElementById('wedding-music');
       const musicBtn = document.getElementById('music-btn');
+      if (byUser) {
+        userMutedMusic = true;
+        pendingAutoMusic = false;
+      }
       isMusicPlaying = false;
       if (musicBtn) musicBtn.classList.remove('playing', 'is-active');
       if (audio) {
@@ -2033,22 +2156,105 @@
 
     function toggleMusic() {
       if (isMusicPlaying) {
-        stopMusic();
+        stopMusic(true);
       } else {
         startMusic();
       }
     }
 
-    function openDoors() {
+    /* =====================================================================
+       4B. SMOOTH AUTO-SCROLL & MANUAL CONTROL
+       ===================================================================== */
+    function autoScrollStep(timestamp) {
+      if (!isAutoScrolling) return;
+
+      if (!lastScrollFrameTime) {
+        lastScrollFrameTime = timestamp;
+      }
+      const deltaSec = Math.min((timestamp - lastScrollFrameTime) / 1000, 0.1);
+      lastScrollFrameTime = timestamp;
+
+      // Gentle, readable scroll speed (~40px/sec) using fractional pixel accumulation
+      autoScrollAccumulator += 40 * deltaSec;
+      if (autoScrollAccumulator >= 1) {
+        const pixels = Math.floor(autoScrollAccumulator);
+        autoScrollAccumulator -= pixels;
+        window.scrollBy(0, pixels);
+      }
+
+      // Stop cleanly once the bottom of the invitation is reached
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+      if (atBottom) {
+        stopAutoScroll();
+        return;
+      }
+
+      autoScrollRafId = requestAnimationFrame(autoScrollStep);
+    }
+
+    function startAutoScroll() {
+      if (isAutoScrolling) return;
+      clearTimeout(autoScrollStartTimer);
+
+      // If already at the bottom when user taps Auto Scroll, return to top first
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 6);
+      if (atBottom) {
+        window.scrollTo(0, 0);
+      }
+
+      isAutoScrolling = true;
+      lastScrollFrameTime = 0;
+      autoScrollAccumulator = 0;
+      document.documentElement.style.scrollBehavior = 'auto';
+      updateControlLabels();
+      autoScrollRafId = requestAnimationFrame(autoScrollStep);
+    }
+
+    function stopAutoScroll() {
+      clearTimeout(autoScrollStartTimer);
+      if (autoScrollRafId) {
+        cancelAnimationFrame(autoScrollRafId);
+        autoScrollRafId = null;
+      }
+      if (!isAutoScrolling) return;
+      isAutoScrolling = false;
+      document.documentElement.style.scrollBehavior = '';
+      updateControlLabels();
+    }
+
+    function toggleAutoScroll() {
+      if (isAutoScrolling) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    }
+
+    function openDoors(isAuto = false) {
+      if (doorsOpened) return;
+      doorsOpened = true;
+      clearTimeout(autoOpenTimer);
+
+      // Start music on both tap-to-open and 10-second auto-open
+      if (!isMusicPlaying && !userMutedMusic) {
+        startMusic(isAuto);
+      }
+
       const overlay = document.getElementById('door-overlay');
       if (overlay) {
         overlay.classList.add('doors-open');
       }
-      if (!isMusicPlaying) {
-        startMusic();
+
+      const scrollBtn = document.getElementById('autoscroll-btn');
+      if (scrollBtn) {
+        scrollBtn.classList.add('show');
       }
-      // Ensure visible sections animate in right after doors open
+
+      // Reveal visible sections and begin gentle auto-scroll once doors finish opening
       setTimeout(revealVisibleSections, 250);
+      autoScrollStartTimer = setTimeout(() => {
+        startAutoScroll();
+      }, 1200);
     }
 
     /* =====================================================================
@@ -2201,12 +2407,48 @@
        9. INITIALIZE ON LOAD
        ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
-      processGaneshaImage();
-      createPetals();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       initScrollReveal();
       setLanguage('en');
+
+      // Defer background canvas & petal setup slightly so the cover screen paints immediately
+      setTimeout(() => {
+        processGaneshaImage();
+        createPetals();
+      }, 120);
+
+      // Automatically open the invitation doors after 10 seconds if not tapped
+      autoOpenTimer = setTimeout(() => {
+        if (!doorsOpened) {
+          openDoors(true);
+        }
+      }, 10000);
+
+      // Stop auto-scroll immediately when the user touches, clicks, or scrolls manually
+      const stopOnUserInteraction = (e) => {
+        if (!isAutoScrolling) return;
+        if (e.target && e.target.closest && e.target.closest('#autoscroll-btn')) return;
+        stopAutoScroll();
+      };
+
+      window.addEventListener('touchstart', stopOnUserInteraction, { passive: true });
+      window.addEventListener('wheel', stopOnUserInteraction, { passive: true });
+      window.addEventListener('mousedown', stopOnUserInteraction, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (isAutoScrolling && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].includes(e.key)) {
+          stopAutoScroll();
+        }
+      });
+
+      // If browser autoplay policy blocked music during auto-open, start it on the guest's first tap
+      const unlockMusicOnFirstTap = (e) => {
+        if (!pendingAutoMusic || isMusicPlaying || userMutedMusic) return;
+        if (e.target && e.target.closest && e.target.closest('#music-btn')) return;
+        startMusic(false);
+      };
+      document.addEventListener('click', unlockMusicOnFirstTap, true);
+      document.addEventListener('touchend', unlockMusicOnFirstTap, true);
 
       // If audio element fires an error while playing, switch smoothly to built-in melody
       const audio = document.getElementById('wedding-music');
@@ -2215,6 +2457,25 @@
           if (isMusicPlaying) startFallbackMelody();
         });
       }
+
+      // Stop music & auto-scroll immediately when the browser loses focus, is minimized, locked, or closed
+      const handleLeaveOrUnfocus = () => {
+        pendingAutoMusic = false;
+        stopMusic(false);
+        if (isAutoScrolling) stopAutoScroll();
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden || document.visibilityState !== 'visible') {
+          handleLeaveOrUnfocus();
+        }
+      });
+
+      window.addEventListener('blur', handleLeaveOrUnfocus);
+      window.addEventListener('pagehide', handleLeaveOrUnfocus);
+      window.addEventListener('freeze', handleLeaveOrUnfocus);
+      window.addEventListener('beforeunload', handleLeaveOrUnfocus);
+      window.addEventListener('unload', handleLeaveOrUnfocus);
     });
   </script>
 </body>
